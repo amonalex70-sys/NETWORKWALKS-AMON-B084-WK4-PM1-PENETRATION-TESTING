@@ -204,22 +204,6 @@ Nmap and Nikto findings were reviewed to identify areas requiring further securi
 
 This phase involved accessing the web application's authenticated environment and examining the functionality available after login.
 
-### Application Access – Laboratory Reports
-
-Following authentication, the application displayed the **My Lab Reports** dashboard, providing access to laboratory report listings and individual PDF download options.
-
-**Observed functionality:**
-- Access to the laboratory reports dashboard.
-- Display of pathology report records.
-- Password-protected PDF reports.
-- Individual report download options.
-
-### Evidence
-
-## Step 3: Gaining Access
-
-This phase involved accessing the web application's authenticated environment and examining the functionality available after login.
-
 Following authentication, the application displayed the **My Lab Reports** dashboard, providing access to laboratory report listings and individual PDF download options.
 
 **Observed functionality:**

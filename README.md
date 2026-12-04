@@ -239,3 +239,21 @@ Evaluate PDF document password security using **NetworkWalks Hash Calculator**, 
 - Hash identification.
 - Dictionary-based password cracking.
 - Password recovery assessment.
+
+### PDF Metadata Analysis
+
+Used **ExifTool** to inspect PDF metadata from for additional document information. Found /old senstive information 
+
+### Database Information Disclosure – `/old/`
+
+Database-related information was discovered within the exposed `/old/` directory during the assessment.
+
+**Activities:**
+- Inspection of exposed directory contents.
+- Identification of database-related information.
+- Documentation of exposed database information.
+- Assessment of potential information disclosure risks.
+
+
+
+

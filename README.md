@@ -123,7 +123,7 @@ wafw00f https://medirozahospital.com
 ```
 <img width="628" height="394" alt="WAF_Pic" src="https://github.com/user-attachments/assets/6af76ee3-1ae0-417f-87cf-0c5060b9d28e" />
 
-## Step 2: Scanning and Vulnerability Assessment
+## Step 2: Vulnerability Scanning and Vulnerability Assessment
 
 This phase involved identifying reachable hosts, exposed network ports, running services, and potential security weaknesses to understand the target's externally visible attack surface.
 

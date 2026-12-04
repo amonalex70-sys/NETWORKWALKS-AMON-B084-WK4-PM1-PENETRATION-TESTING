@@ -123,95 +123,81 @@ wafw00f https://medirozahospital.com
 ```
 <img width="628" height="394" alt="WAF_Pic" src="https://github.com/user-attachments/assets/6af76ee3-1ae0-417f-87cf-0c5060b9d28e" />
 
-**DNS Reconnaissance**
+## Step 2: Scanning and Vulnerability Assessment
 
-Gather publicly available DNS records and identify associated domain infrastructure, including discovered subdomains and DNS configurations.
-
-```bash
-dnsrecon -d medirozahospital.com
-```
-
-## Step 2: Scanning 
-
-Scanning involves examining the target environment to identify reachable hosts, exposed network ports, running services, and potential security weaknesses. This phase helps map the target's externally visible attack surface and provides information for further security assessment.
+This phase involved identifying reachable hosts, exposed network ports, running services, and potential security weaknesses to understand the target's externally visible attack surface.
 
 ### Host Discovery
 
-Determine whether the authorized target host is reachable over the network.
+Verify target availability using ICMP requests.
 
 ```bash
 ping 199.188.201.16
 ```
-<img width="925" height="333" alt="Ping Test " src="https://github.com/user-attachments/assets/79e8eb57-ac4b-4a84-821a-ac94d4130165" />
+
+<img width="925" height="333" alt="Ping Test" src="https://github.com/user-attachments/assets/79e8eb57-ac4b-4a84-821a-ac94d4130165" />
 
 ### Port Scanning
 
-Identify open, closed, and filtered ports to understand which network services may be exposed.
+Identify open and filtered TCP ports using Nmap.
 
-<img width="857" height="350" alt="NMAP port scan " src="https://github.com/user-attachments/assets/f5a88b95-d425-4590-a833-52d369e1a325" />
+```bash
+nmap -T4 -F 199.188.201.16
+```
+
+| Information | Result |
+|---|---|
+| Target IP | 199.188.201.16 |
+| Host Status | Up |
+| Open Ports | 67 |
+| Filtered Ports | 9 |
+| Tool | Nmap 7.991 |
+
+<img width="857" height="350" alt="Nmap Port Scan" src="https://github.com/user-attachments/assets/f5a88b95-d425-4590-a833-52d369e1a325" />
 
 ### Service and Version Detection
 
-Nmap service detection was performed to identify the services and software versions associated with selected open ports on the target host.
-
-**Command:**
+Identify services and their reported software versions on selected open ports.
 
 ```bash
 nmap -sV -p 21,22,23,80,443 199.188.201.16
 ```
 
-**Service Detection Results:**
+| Port | Service | Detected Version |
+|---|---|---|
+| 21 | FTP | Pure-FTPd |
+| 22 | SSH | Not identified |
+| 23 | Telnet | Not identified |
+| 80 | HTTP Proxy | HAProxy 2.0.0 or later |
+| 443 | HTTPS Proxy | HAProxy 2.0.0 or later |
 
-| Port | State | Service | Detected Version / Details |
-|---|---|---|---|
-| 21/tcp | Open | FTP | Pure-FTPd (SSL/TLS supported) |
-| 22/tcp | Open | SSH | Version not identified |
-| 23/tcp | Open | Telnet | Version not identified |
-| 80/tcp | Open | HTTP Proxy | HAProxy 2.0.0 or later |
-| 443/tcp | Open | HTTPS Proxy | HAProxy 2.0.0 or later |
+**Observation:** Nmap identified the hosting infrastructure as a load balancer.
 
-<img width="857" height="350" alt="NMAP port scan " src="https://github.com/user-attachments/assets/1f69cb40-99b3-483f-b1cf-af762e0b86eb" />
+<img width="857" height="350" alt="Nmap Service Detection" src="https://github.com/user-attachments/assets/1f69cb40-99b3-483f-b1cf-af762e0b86eb" />
 
-### Web Server Vulnerability Scanning (Nikto)
-Perform automated web server security checks to identify potentially exposed files, insecure configurations, outdated server components, and other known web server issues.
+### Web Server Vulnerability Scanning
 
-<img width="882" height="673" alt="nikto" src="https://github.com/user-attachments/assets/445552f0-74a6-4f15-9e50-420b6b26ec21" />
-
-
-### Vulnerability Assessment
-
-Nmap and Nikto were used together to assess the target's externally visible attack surface, identify exposed network services, detect service technologies, and discover potential web server security weaknesses.
-
-**Tools and Commands:**
+Nikto was used to identify potentially exposed resources and web server configuration weaknesses.
 
 ```bash
-# Network and port scanning
-nmap -T4 -F 199.188.201.16
-
-# Service and version detection
-nmap -sV -p 21,22,23,80,443 199.188.201.16
-
-# Web server vulnerability scanning
 nikto -h https://medirozahospital.com/
 ```
 
-**Consolidated Assessment Findings:**
+<img width="882" height="673" alt="Nikto Scan" src="https://github.com/user-attachments/assets/445552f0-74a6-4f15-9e50-420b6b26ec21" />
 
-| Assessment Area | Identified Finding | Security Implication |
-|---|---|---|
-| Network Exposure | Multiple open TCP ports | Expanded external attack surface |
-| Remote Access | FTP, SSH and Telnet detected | Remote access security requires assessment |
-| Database Services | MySQL, MS-SQL and PostgreSQL ports reported open | Potential database service exposure |
-| Web Infrastructure | HAProxy and LiteSpeed identified | Server and proxy configuration requires verification |
-| Directory Indexing | `/patient/`, `/old/`, `/staff/` | Potential information disclosure |
-| Sensitive Resources | `/.env` and multiple JSON paths reported | Potential configuration or data exposure |
-| Webmail | IlohaMail 0.8.10 identified | Potential outdated software exposure |
-| Administrative Interfaces | Control panel and JAMonAdmin paths identified | Access control requires assessment |
-| HTTP Security | Multiple recommended security headers missing | Reduced browser-side security protection |
+### Consolidated Vulnerability Assessment
 
-**Assessment Summary:**
+Nmap and Nikto findings were reviewed to identify areas requiring further security investigation.
 
-The combined scanning activities identified exposed network services, web infrastructure details, potential information disclosure weaknesses, directory indexing, and missing HTTP security headers. These findings provide a basis for further controlled security validation.
+| Assessment Area | Finding |
+|---|---|
+| Network Exposure | Multiple open TCP ports |
+| Remote Access | FTP, SSH and Telnet |
+| Database Services | MySQL, MS-SQL and PostgreSQL ports reported |
+| Directory Indexing | `/patient/`, `/old/`, `/staff/` |
+| Sensitive Resources | Potential `.env` and JSON exposure |
+| Webmail | IlohaMail 0.8.10 identified |
+| Administrative Interfaces | Control panel and JAMonAdmin paths |
+| HTTP Security | Five recommended security headers missing |
 
-**Note:** Findings are preliminary. Service ownership, resource accessibility, software versions, and vulnerability impact require verification before being classified as confirmed vulnerabilities.
-
+**Note**: Automated scan results require verification before being classified as confirmed vulnerabilities. Services detected on the hosting IP may not all belong to the target application.

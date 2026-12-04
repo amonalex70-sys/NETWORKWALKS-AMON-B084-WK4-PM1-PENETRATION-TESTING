@@ -232,11 +232,10 @@ Following authentication, the application displayed the **My Lab Reports** dashb
 
 ### PDF Password Cracking
 
-Evaluate PDF document password security using the **NetworkWalks Hash Calculator**.
+Evaluate PDF document password security using the **NetworkWalks Hash Calculator** and **NetworkWalks Password Cracker** tools.
 
 **Activities:**
-- PDF hash extraction.
-- Hash identification using NetworkWalks Hash Calculator.
+- PDF hash extraction using Hash Calculator.
+- Hash identification.
+- Password cracking using Password Cracker.
 - Password recovery assessment.
-
-

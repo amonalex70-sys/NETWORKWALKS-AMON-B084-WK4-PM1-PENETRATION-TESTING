@@ -152,7 +152,25 @@ Identify open, closed, and filtered ports to understand which network services m
 
 ### Service and Version Detection
 
-Identify services running on discovered open ports and determine their reported software versions.
+Nmap service detection was performed to identify the services and software versions associated with selected open ports on the target host.
+
+**Command:**
+
+```bash
+nmap -sV -p 21,22,23,80,443 199.188.201.16
+```
+
+**Service Detection Results:**
+
+| Port | State | Service | Detected Version / Details |
+|---|---|---|---|
+| 21/tcp | Open | FTP | Pure-FTPd (SSL/TLS supported) |
+| 22/tcp | Open | SSH | Version not identified |
+| 23/tcp | Open | Telnet | Version not identified |
+| 80/tcp | Open | HTTP Proxy | HAProxy 2.0.0 or later |
+| 443/tcp | Open | HTTPS Proxy | HAProxy 2.0.0 or later |
+
+<img width="857" height="350" alt="NMAP port scan " src="https://github.com/user-attachments/assets/1f69cb40-99b3-483f-b1cf-af762e0b86eb" />
 
 ### Web Server Vulnerability Scanning (Nikto)
 Perform automated web server security checks to identify potentially exposed files, insecure configurations, outdated server components, and other known web server issues.
@@ -160,8 +178,40 @@ Perform automated web server security checks to identify potentially exposed fil
 <img width="882" height="673" alt="nikto" src="https://github.com/user-attachments/assets/445552f0-74a6-4f15-9e50-420b6b26ec21" />
 
 
-
 ### Vulnerability Assessment
 
-Assess identified services for potential known security weaknesses using non-intrusive checks within the authorized testing scope.
+Nmap and Nikto were used together to assess the target's externally visible attack surface, identify exposed network services, detect service technologies, and discover potential web server security weaknesses.
+
+**Tools and Commands:**
+
+```bash
+# Network and port scanning
+nmap -T4 -F 199.188.201.16
+
+# Service and version detection
+nmap -sV -p 21,22,23,80,443 199.188.201.16
+
+# Web server vulnerability scanning
+nikto -h https://medirozahospital.com/
+```
+
+**Consolidated Assessment Findings:**
+
+| Assessment Area | Identified Finding | Security Implication |
+|---|---|---|
+| Network Exposure | Multiple open TCP ports | Expanded external attack surface |
+| Remote Access | FTP, SSH and Telnet detected | Remote access security requires assessment |
+| Database Services | MySQL, MS-SQL and PostgreSQL ports reported open | Potential database service exposure |
+| Web Infrastructure | HAProxy and LiteSpeed identified | Server and proxy configuration requires verification |
+| Directory Indexing | `/patient/`, `/old/`, `/staff/` | Potential information disclosure |
+| Sensitive Resources | `/.env` and multiple JSON paths reported | Potential configuration or data exposure |
+| Webmail | IlohaMail 0.8.10 identified | Potential outdated software exposure |
+| Administrative Interfaces | Control panel and JAMonAdmin paths identified | Access control requires assessment |
+| HTTP Security | Multiple recommended security headers missing | Reduced browser-side security protection |
+
+**Assessment Summary:**
+
+The combined scanning activities identified exposed network services, web infrastructure details, potential information disclosure weaknesses, directory indexing, and missing HTTP security headers. These findings provide a basis for further controlled security validation.
+
+**Note:** Findings are preliminary. Service ownership, resource accessibility, software versions, and vulnerability impact require verification before being classified as confirmed vulnerabilities.
 

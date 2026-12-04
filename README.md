@@ -71,7 +71,7 @@ It supports hands-on security testing in the following areas:
 | 🎯 Assessment Focus        | Web Application Security            |
 
 
-## Step 1: Information Gathering (Reconnaissance and Footprinting)
+## Step 1: Information Gathering - (Reconnaissance)
 
 **Domain Information Lookup**
 
@@ -113,7 +113,6 @@ Examine the HTTP response, status code, and response headers to understand how t
 curl -i https://medirozahospital.com
 ```
 
-
 **Web Application Firewall Detection**
 
 Determine whether the target is protected by a detectable Web Application Firewall (WAF) and identify its provider, if possible.
@@ -134,9 +133,6 @@ Verify target availability using ICMP requests.
 ```bash
 ping 199.188.201.16
 ```
-
-<img width="925" height="333" alt="Ping Test" src="https://github.com/user-attachments/assets/79e8eb57-ac4b-4a84-821a-ac94d4130165" />
-
 ### Port Scanning
 
 Identify open and filtered TCP ports using Nmap.

@@ -358,8 +358,7 @@ Cybersecurity Student | Electronics, Telecommunications & Cybersecurity
 
 ---
 
-# 📌 Project Information
+## 📌 Project Information
 
-**Program:** BSc Cybersecurity | **Assessment Type:** Authorized Black-Box Web Application Penetration Testing | **Target:** medirozahospital.com | **Environment:** Kali Linux 2026.3 | **Repository:** GitHub
-
+**Program Name:** Cybersecurity at NetworkWalks | **Assessment Type:** Authorized Black-Box Web Application Penetration Testing | **Target:** medirozahospital.com | **Environment:** Kali Linux 2026.3 | **Repository:** GitHub
 

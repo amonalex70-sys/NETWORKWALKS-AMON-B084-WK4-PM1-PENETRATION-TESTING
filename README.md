@@ -220,8 +220,6 @@ Following authentication, the application displayed the **My Lab Reports** dashb
 
 This phase involved accessing the web application's authenticated environment and examining the functionality available after login.
 
-### Application Access – Laboratory Reports
-
 Following authentication, the application displayed the **My Lab Reports** dashboard, providing access to laboratory report listings and individual PDF download options.
 
 **Observed functionality:**
@@ -230,7 +228,15 @@ Following authentication, the application displayed the **My Lab Reports** dashb
 - Password-protected PDF reports.
 - Individual report download options.
 
-### Evidence
-
 <img width="1093" height="491" alt="GainAccess" src="https://github.com/user-attachments/assets/b6de14ac-82f3-4259-a1c4-bfec910d1258" />
+
+### PDF Password Cracking
+
+Evaluate PDF document password security using the **NetworkWalks Hash Calculator**.
+
+**Activities:**
+- PDF hash extraction.
+- Hash identification using NetworkWalks Hash Calculator.
+- Password recovery assessment.
+
 

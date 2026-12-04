@@ -153,11 +153,11 @@ nmap -T4 -F 199.188.201.16
 | Filtered Ports | 9 |
 | Tool | Nmap 7.991 |
 
-<img width="857" height="350" alt="Nmap Port Scan" src="https://github.com/user-attachments/assets/f5a88b95-d425-4590-a833-52d369e1a325" />
+<img width="944" height="556" alt="67portscan" src="https://github.com/user-attachments/assets/0197e9ff-35e9-4b3b-9a7f-bea12d7a180d" />
 
 ### Service and Version Detection
 
-Identify services and their reported software versions on selected open ports.
+A follow-up Nmap scan was performed on selected open ports to identify the running services and their reported software versions.
 
 ```bash
 nmap -sV -p 21,22,23,80,443 199.188.201.16
@@ -170,8 +170,6 @@ nmap -sV -p 21,22,23,80,443 199.188.201.16
 | 23 | Telnet | Not identified |
 | 80 | HTTP Proxy | HAProxy 2.0.0 or later |
 | 443 | HTTPS Proxy | HAProxy 2.0.0 or later |
-
-**Observation:** Nmap identified the hosting infrastructure as a load balancer.
 
 <img width="857" height="350" alt="Nmap Service Detection" src="https://github.com/user-attachments/assets/1f69cb40-99b3-483f-b1cf-af762e0b86eb" />
 

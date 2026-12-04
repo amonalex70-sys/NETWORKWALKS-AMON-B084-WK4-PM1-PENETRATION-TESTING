@@ -177,7 +177,11 @@ Nikto was used to identify potentially exposed resources and web server configur
 nikto -h https://medirozahospital.com/
 ```
 
-<img width="882" height="673" alt="Nikto Scan" src="https://github.com/user-attachments/assets/445552f0-74a6-4f15-9e50-420b6b26ec21" />
+<img width="882" height="673" alt="Nikto Scan" src="https://github.com/user-attachments/assets/445552f0-74a6-4f15-9e50-420b6b26ec21" />\
+
+### SQL Injection (SQLi) Vulnerability Testing
+
+Assess the website for potential SQL injection vulnerabilities by testing valid application input parameters using SQLmap. This helps identify whether user-supplied input may be vulnerable to SQL injection.
 
 ### Consolidated Vulnerability Assessment
 
@@ -195,3 +199,38 @@ Nmap and Nikto findings were reviewed to identify areas requiring further securi
 | HTTP Security | Five recommended security headers missing |
 
 **Note**: Automated scan results require verification before being classified as confirmed vulnerabilities. Services detected on the hosting IP may not all belong to the target application.
+
+## Step 3: Gaining Access
+
+This phase involved accessing the web application's authenticated environment and examining the functionality available after login.
+
+### Application Access – Laboratory Reports
+
+Following authentication, the application displayed the **My Lab Reports** dashboard, providing access to laboratory report listings and individual PDF download options.
+
+**Observed functionality:**
+- Access to the laboratory reports dashboard.
+- Display of pathology report records.
+- Password-protected PDF reports.
+- Individual report download options.
+
+### Evidence
+
+## Step 3: Gaining Access
+
+This phase involved accessing the web application's authenticated environment and examining the functionality available after login.
+
+### Application Access – Laboratory Reports
+
+Following authentication, the application displayed the **My Lab Reports** dashboard, providing access to laboratory report listings and individual PDF download options.
+
+**Observed functionality:**
+- Access to the laboratory reports dashboard.
+- Display of pathology report records.
+- Password-protected PDF reports.
+- Individual report download options.
+
+### Evidence
+
+<img width="1093" height="491" alt="GainAccess" src="https://github.com/user-attachments/assets/b6de14ac-82f3-4259-a1c4-bfec910d1258" />
+

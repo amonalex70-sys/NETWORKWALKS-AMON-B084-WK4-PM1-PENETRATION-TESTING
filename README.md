@@ -55,19 +55,20 @@ It supports hands-on security testing in the following areas:
 
 **⚠️ Security Notice:** All testing must be conducted within the explicitly authorized scope. Unauthorized access, denial-of-service attacks, social engineering, and testing outside the agreed scope are prohibited.
 
+
 ## ⚙️ Penetration Testing Environment Specifications
 
-| 🧩 Component | ⚙️ Configuration |
-|---|---|
-| 🖥️ Host OS | Kali Linux 2026.3 |
-| 🧠 Host RAM | 8 GB |
-| ⚡ Processor | Intel Core i5 |
-| 🧰 Testing Platform | Kali Linux |
-| 🐉 Security Distribution | Kali Linux 2026.3 |
-| 🔍 Assessment Type | Black-box Penetration Testing |
-| 🌐 Target Domain | medirozahospital.com |
-| 🛠️ Primary Toolset | PenTools |
-| 🎯 Assessment Focus | Web Application Security |
+| 🧩 Component               | ⚙️ Configuration                    |
+| -------------------------- | ----------------------------------- |
+| 🖥️ Host OS                | Kali Linux 2026.3 (Virtual Machine) |
+| 🧠 Allocated RAM           | 4 GB (4096 MB)                      |
+| ⚡ Processor                | Intel Core i5 (Host Processor)      |
+| 🧰 Virtualization Platform | Oracle VirtualBox                   |
+| 🐉 Security Distribution   | Kali Linux 2026.3                   |
+| 🔍 Assessment Type         | Black-box Penetration Testing       |
+| 🌐 Target Domain           | medirozahospital.com                |
+| 🛠️ Primary Toolset        | PenTools                            |
+| 🎯 Assessment Focus        | Web Application Security            |
 
 
 ## Step 1: Information Gathering (Reconnaissance and Footprinting)
@@ -141,14 +142,24 @@ Determine whether the authorized target host is reachable over the network.
 ```bash
 ping 199.188.201.16
 ```
+<img width="925" height="333" alt="Ping Test " src="https://github.com/user-attachments/assets/79e8eb57-ac4b-4a84-821a-ac94d4130165" />
 
 ### Port Scanning
 
 Identify open, closed, and filtered ports to understand which network services may be exposed.
 
+<img width="857" height="350" alt="NMAP port scan " src="https://github.com/user-attachments/assets/f5a88b95-d425-4590-a833-52d369e1a325" />
+
 ### Service and Version Detection
 
 Identify services running on discovered open ports and determine their reported software versions.
+
+### Web Server Vulnerability Scanning (Nikto)
+Perform automated web server security checks to identify potentially exposed files, insecure configurations, outdated server components, and other known web server issues.
+
+<img width="882" height="673" alt="nikto" src="https://github.com/user-attachments/assets/445552f0-74a6-4f15-9e50-420b6b26ec21" />
+
+
 
 ### Vulnerability Assessment
 

@@ -254,6 +254,112 @@ Database-related information was discovered within the exposed `/old/` directory
 - Documentation of exposed database information.
 - Assessment of potential information disclosure risks.
 
+# 🐞 Problems Encountered & Solutions
 
+Documenting technical challenges encountered during the assessment helps maintain an accurate record of testing activities and their resolutions.
+
+## Problem 1: HTTP 404 During SQL Injection Testing
+
+The initial SQLmap request returned an HTTP 404 response, indicating that the requested endpoint was not accessible.
+
+**Solution:** A different application endpoint was selected for further testing.
+
+## Problem 2: HTTP 403 During SQL Injection Testing
+
+The subsequent SQLmap request returned an HTTP 403 response, and the tested parameter was not identified as dynamic.
+
+**Solution:** The result was recorded as inconclusive. No SQL injection vulnerability was confirmed.
+
+## Problem 3: Missing PyHanko Dependency
+
+During PDF hash extraction using `pdf2john`, an error indicated that the PyHanko dependency was missing. Direct installation was also blocked by Kali Linux's externally managed Python environment.
+
+**Solution:** A Python virtual environment was created, and PyHanko was installed within that environment.
+
+---
+
+# 🔎 Key Findings
+
+The assessment identified the following security observations:
+
+### 1. Directory Indexing
+
+Directory indexing was identified in the `/patient/` and `/old/` directories.
+
+### 2. Robots.txt Information Disclosure
+
+The `robots.txt` file contained references to the `/patient/` and `/old/` directories.
+
+### 3. Database Information Exposure
+
+Database-related information was identified within the publicly accessible `/old/` directory.
+
+### 4. Server Information Disclosure
+
+HTTP response headers disclosed PHP and web server software version information.
+
+### 5. SQL Injection Assessment
+
+SQL injection testing was conducted using SQLmap. However, the results were inconclusive, and no vulnerability was confirmed.
+
+---
+
+# 💡 What I Learned
+
+Through the Gaining Access phase, I gained practical experience in evaluating application access, examining exposed information, and assessing the security of PDF documents.
+
+The main techniques I learned include:
+
+### 1. SQL Injection Assessment
+
+I learned how to use SQLmap to assess application parameters for potential SQL injection vulnerabilities, interpret HTTP responses, and evaluate scan results. The testing remained inconclusive, with no SQL injection vulnerability confirmed.
+
+### 2. PDF Hash Extraction and Password Assessment
+
+I learned how to extract PDF password hashes using `pdf2john`, identify hash formats, and perform dictionary-based password assessments using John the Ripper.
+
+### 3. PDF Metadata Analysis
+
+I learned how to use ExifTool to inspect PDF metadata and examine document properties for potentially exposed information.
+
+### 4. Database Information Disclosure
+
+I gained practical experience identifying and examining database-related information exposed through a publicly accessible web directory.
+
+### 5. Application Access and Document Inspection
+
+I learned how to examine authenticated application functionality, inspect laboratory report listings, and assess the availability of downloadable PDF documents.
+
+# 🛡️ Security Recommendations
+
+1. Disable directory indexing on publicly accessible directories.
+2. Restrict access to sensitive directories, particularly `/old/`.
+3. Remove database files, backups, and sensitive information from the public web directory.
+4. Minimize unnecessary disclosure of server software and version information.
+5. Review application input handling and implement appropriate SQL injection protections.
+6. Enforce appropriate access controls for sensitive hospital documents and information.
+
+---
+
+# 🔐 Security & Ethical Use
+
+This project was conducted as an authorized web application security assessment for educational purposes. All testing activities should remain within the approved scope.
+
+Sensitive patient information, employee records, shareholder information, and database contents must be redacted before publishing assessment evidence.
+
+---
+
+# 👤 Author
+
+**Amon Alex**  
+Cybersecurity Student | Electronics, Telecommunications & Cybersecurity
+
+**LinkedIn:** [Amon Alex](https://www.linkedin.com/in/amon-lowasa-60877a42a/)
+
+---
+
+# 📌 Project Information
+
+**Program:** BSc Cybersecurity | **Assessment Type:** Authorized Black-Box Web Application Penetration Testing | **Target:** medirozahospital.com | **Environment:** Kali Linux 2026.3 | **Repository:** GitHub
 
 
